@@ -52,3 +52,47 @@ CREATE TABLE shedlock (
     locked_by VARCHAR(255) NOT NULL
 );
 ```
+
+## Shedlock Configuration 
+
+### Gradle Dependencies 
+
+```gradle
+    // shedlock
+    implementation 'net.javacrumbs.shedlock:shedlock-spring:6.10.0' // Use a recent version
+    implementation 'net.javacrumbs.shedlock:shedlock-provider-jdbc-template:6.10.0' // Use a recent version
+
+```
+
+### Spring Configuration 
+```java
+@Configuration
+@EnableScheduling
+@EnableSchedulerLock(defaultLockAtMostFor = "10m") // Default lock duration
+@RequiredArgsConstructor
+public class ShedLockConfig {
+
+    private final Environment environment;
+
+    @Bean
+    public LockProvider lockProvider(DataSource dataSource) {
+        return new JdbcTemplateLockProvider(dataSource);
+    }
+}
+```
+
+``` Service Configuration 
+```java
+@Service
+@Slf4j
+public class ScheduleService {
+
+    @Scheduled(fixedRate = 5000)// Runs every 5 seconds
+    @SchedulerLock(name = "scheduleNotificationTask", lockAtMostFor = "1m", lockAtLeastFor = "1m")
+    public void scheduleNotification() {
+        log.info("Sending Notification at " + LocalDateTime.now());
+
+    }
+}
+
+```
