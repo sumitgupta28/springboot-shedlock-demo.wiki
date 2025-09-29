@@ -21,7 +21,8 @@
   ensuring continuity.
   Press enter or click to view image in full size
 
-![img.png](img.png)
+<img width="1051" height="637" alt="image" src="https://github.com/user-attachments/assets/bbca91c4-c50e-4f34-a600-5ed969ac020c" />
+
 
 ## Shedlock Table Structure and Configuration Columns
 
