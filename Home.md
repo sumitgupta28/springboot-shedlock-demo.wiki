@@ -65,6 +65,7 @@ CREATE TABLE shedlock (
 ```
 
 ### Spring Configuration 
+
 ```java
 @Configuration
 @EnableScheduling
@@ -81,7 +82,8 @@ public class ShedLockConfig {
 }
 ```
 
-``` Service Configuration 
+### Service Configuration 
+
 ```java
 @Service
 @Slf4j
